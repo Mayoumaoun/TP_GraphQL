@@ -1,0 +1,56 @@
+type Query{
+    cvs: [CV!]!,
+    cv(id: ID!): CV,
+}
+
+type Mutation{
+    createCv(input: createCV!):CV!,
+    updateCv(id: ID!,input: updateCV!):CV!,
+    deleteCv(id: ID!):CV,
+    
+}
+
+type Subscription{
+    ajoutCv:CV!,
+    updateCv:CV!,
+    deleteCv:CV!
+}
+enum Role {
+    ADMIN,
+    USER
+}
+
+type CV {
+    id: ID!,
+    name: String,
+    age: Int,
+    job: String,
+    user: User!
+    skills: [Skill!]!
+}
+input createCV {
+    name: String!,
+    age: Int!,
+    job: String!,
+    userId: Int!,
+    skillsIds: [Int!]!
+}
+input updateCV {
+    name: String,
+    age: Int,
+    job: String,
+    skillsIds: [Int]
+}
+
+type User {
+    id: ID!,
+    name: String,
+    email: String,
+    role: Role,
+    cvs:[CV!]!
+}
+
+type Skill {
+    id: ID!,
+    designation: String
+}
