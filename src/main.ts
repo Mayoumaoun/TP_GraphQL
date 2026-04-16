@@ -1,29 +1,23 @@
+import "reflect-metadata";
 import { createPubSub, createSchema, createYoga } from "graphql-yoga";
-import { renderGraphiQL } from "@graphql-yoga/render-graphiql";
 import { createServer } from "http";
-import { DB } from "../Db/db";
-import { CV, Query } from "./Query";
-import { Mutation } from "./Mutation";
-import { Subscription } from "./Subscription";
+import { resolvers } from "../generated/type-graphql";
+import { buildSchema } from "type-graphql";
+import { PrismaClient } from "@prisma/client";
 
-const fs= require("fs");
-const path=require("path")
+export const prisma = new PrismaClient();
 
 export type Context = {
-  db: typeof DB;
   pubsub: ReturnType<typeof createPubSub>;
+  prisma: PrismaClient;
 };
 export const pubsub= createPubSub();
-export const schema= createSchema<Context>({
-    typeDefs: fs.readFileSync(
-        path.join(__dirname, "./../schema/schema.graphql"), "utf-8"
-    ),
-    resolvers:{Query,CV,Mutation,Subscription}
-
+export const schema= buildSchema({
+    resolvers
 });
 
 function main(){
-    const yoga=createYoga({schema, context: {db: DB, pubsub},renderGraphiQL});
+    const yoga=createYoga({schema, context: {pubsub,prisma}});
     const server=createServer(yoga);
     server.listen(4000, () => {
     console.log("Server running on http://localhost:4000/graphql");

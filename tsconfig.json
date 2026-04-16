@@ -25,7 +25,8 @@
     // Stricter Typechecking Options
     "noUncheckedIndexedAccess": false,
     "exactOptionalPropertyTypes": false,
-    
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
 
     // Style Options
     // "noImplicitReturns": true,
@@ -40,7 +41,6 @@
     "jsx": "react-jsx",
     // "verbatimModuleSyntax": true,
     "isolatedModules": true,
-    "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
   }

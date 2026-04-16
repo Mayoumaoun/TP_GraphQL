@@ -1,0 +1,45 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+generator typegraphql {
+  provider = "typegraphql-prisma"
+  output   = "../generated/type-graphql"
+}
+
+enum Role {
+    ADMIN
+    USER
+}
+
+model CV {
+    id Int   @id  @default(autoincrement())
+    name String 
+    age Int 
+    job String 
+    createdAt   DateTime @default(now())
+    userId Int
+    user   User @relation(fields: [userId], references: [id])
+    skills Skill[]
+}
+
+model User {
+    id Int   @id  @default(autoincrement())
+    name String 
+    email String
+    role Role
+    createdAt   DateTime @default(now())
+    cvs CV[]
+}
+
+model Skill {
+    id Int   @id  @default(autoincrement())
+    designation String
+    createdAt   DateTime @default(now())
+    cvs CV[]
+}
